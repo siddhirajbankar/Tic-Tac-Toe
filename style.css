@@ -1,34 +1,42 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   background-color: #548687;
   text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 1rem;
 }
 
+/* Container */
 .container {
-  height: 70vh;
+  min-height: 70vh;
   display: flex;
-
   justify-content: center;
   align-items: center;
 }
 
+/* Game Board */
 .game {
-  height: 60vmin;
-  width: 60vmin;
+  width: 90vmin;
+  height: 90vmin;
+  max-width: 400px;
+  max-height: 400px;
+
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 1.5vmin;
+  gap: 2vmin;
 }
 
+/* Boxes */
 .box {
-  height: 18vmin;
-  width: 18vmin;
+  width: 28%;
+  aspect-ratio: 1 / 1; /* Keeps square shape */
   border-radius: 1rem;
   border: none;
   box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
@@ -37,38 +45,54 @@ body {
   background-color: #ffffc7;
 }
 
-#reset-btn {
-  padding: 1rem;
-  font-size: 1.25rem;
-  background-color: #191913;
-  color: #fff;
-  border-radius: 1rem;
-  border: none;
-}
-
+/* Buttons */
+#reset-btn,
 #new-btn {
-  padding: 1rem;
-  font-size: 1.25rem;
+  padding: 0.8rem 1.2rem;
+  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
   background-color: #191913;
   color: #fff;
   border-radius: 1rem;
   border: none;
+  margin: 0.5rem;
 }
 
+/* Message */
 #msg {
   color: #ffffc7;
-  font-size: 5vmin;
+  font-size: clamp(1.2rem, 5vw, 2rem);
 }
 
+/* Message container */
 .msg-container {
-  height: 100vmin;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: 4rem;
+  gap: 2rem;
 }
 
 .hide {
   display: none;
+}
+
+/* 📱 Mobile adjustments */
+@media (max-width: 480px) {
+  .game {
+    width: 95vmin;
+    height: 95vmin;
+  }
+
+  .box {
+    font-size: 10vmin;
+  }
+}
+
+/* 💻 Large screens */
+@media (min-width: 1024px) {
+  .game {
+    max-width: 450px;
+    max-height: 450px;
+  }
 }
